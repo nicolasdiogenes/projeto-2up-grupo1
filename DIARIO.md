@@ -42,3 +42,9 @@
 - o que fiz: alterei o código para corrigir erros em minhas funções.
 - erro ou dificuldade: inconsistência em atender alguns requisitos.
 - como resolvi: li os requisitos e fiz as alterações necessárias.
+
+## 29/11 - 15h20 - Laura Rezende
+- o que eu fiz: criei a função listar_filmes(filmes) e ajustei alguns erros que estavam notificados no terminal, também fiz a base do loop do menu.
+-erro ou dificuldade: não testei ainda para ver se tinha erro, mas tive um pouco de dificuldade para lembrar de algumas coisas que foram vistas em sala.
+-como resolvi: li novamente os materiais postados do teams para relembrar algumas coisas.
+-próximo passo: terminar o menu , criar/ ajustar as funções de filme por gênero, remover filme e cancelar venda.
