@@ -37,3 +37,8 @@
 - O que fiz: criei e testei a função validar_idade(idade,filme). 
 - Erro ou dificuldade: de alguma forma, achei que funcionava da mesma forma que a função de buscar filmes e comcei usando um for pra percorrer, mas não era assim. 
 - Como resolvi: vi que dava uns erros e reli o notion, daí que eu percebi que a função usava apenas um if pra comparar, sem percorrer a lista. 
+
+## 29/11 - 12h48 - Ana Gabriela
+- o que fiz: alterei o código para corrigir erros em minhas funções.
+- erro ou dificuldade: inconsistência em atender alguns requisitos.
+- como resolvi: li os requisitos e fiz as alterações necessárias.

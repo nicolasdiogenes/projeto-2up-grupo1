@@ -42,11 +42,11 @@ Projeto final da disciplina Laboratório de Programação 2026.2 — Profª Rafa
 
 ## Como funciona cada parte
 
-- Ana Gabriela: A função de ler inteiro serve para receber os números inteiros e verificar se eles estão no limite permitido. Usei while para repetir a mensagem até um número dentro do limite ser digitado e usei o try e o except para evitar erro caso o usuário digite um número que não pode ser convertido para inteiro. 
-A função de cadastrar filmes serve para adicionar novos filmes ao sistema do CineRecife. Ela solicita as informações do filme, como código, título, gênero, classificação indicativa, duração e horários das sessões. Também verifica se os dados estão corretos e se o código já não está sendo utilizado. Depois, organiza essas informações em um dicionário e adiciona o filme à lista de filmes.
-A função vender ingresso permite cadastrar os filmes que estarão disponíveis no sistema.
-Já a função gerar relatório usa os registros das vendas para gerar os relatórios do cinema.
-A função calcular_preco serve para calcular o valor final do ingresso. Ela considera o preço inteiro, aplica o desconto de 50% quando o ingresso é meia-entrada e, se for um dia promocional, aplica mais 30% de desconto sobre o valor já calculado.
+Ana Gabriela: A função ler_inteiro serve para receber números inteiros e verificar se eles estão dentro do limite permitido. Usei while para repetir a mensagem até que um número dentro do limite seja digitado e entrada.isdigit() para verificar se o usuário digitou apenas números antes de converter a entrada para inteiro. 
+A função cadastrar_filmes serve para adicionar novos filmes ao sistema CineRecife. Ela solicita as informações do filme, como código, título, gênero, classificação indicativa, duração e horários das sessões. Também verifica se os dados estão corretos e se o código já não está sendo utilizado. Depois, organiza essas informações em um dicionário e adiciona o filme à lista de filmes.
+A função vender_ingressos permite realizar a venda de ingressos dos filmes disponíveis no sistema. Ela verifica o filme, a sessão, a idade do cliente e os assentos disponíveis. Também calcula o valor do ingresso e registra a venda.
+A função calcular_preco serve para calcular o valor final do ingresso. Ela considera o preço inteiro, aplica o desconto de 50% quando o ingresso é meia-entrada e, se for um dia promocional, aplica mais 25% de desconto sobre o valor já calculado.
+Já a função gerar_relatorio utiliza os registros das vendas para apresentar informações do cinema, como a quantidade de ingressos vendidos, o total arrecadado, o filme mais vendido e a taxa de ocupação das sessões.
 
 Laura Rezende:
 

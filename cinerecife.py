@@ -52,15 +52,17 @@ else:
 #Responsável: Ana Gabriela 
 def ler_inteiro(mensagem, minimo, maximo):
     while True:
-        try:
-            numero = int(input(mensagem))
+        entrada = input(mensagem).strip()
+
+        if entrada.isdigit():
+            numero = int(entrada)
 
             if minimo <= numero <= maximo:
                 return numero
             else:
                 print(f"Digite um número entre {minimo} e {maximo}.")
-        except ValueError:
-            print("Entrada Inválida! Digite um número inteiro.")
+        else:
+            print("Entrada inválida! Digite um número inteiro.")
 
 #Reponsável: Ana Gabriela
 def cadastrar_filmes(filmes):
@@ -131,7 +133,7 @@ def calcular_preco(preco_base, tipo, promocional):
         valor = valor * 0.50
 
     if promocional:
-        valor = valor * 0.70
+        valor = valor * 0.75
 
     return valor
 
@@ -150,8 +152,11 @@ def vender_ingressos(filmes, vendas, promocional):
     
     print("\nSessões disponíveis:")
 
-    for i, horario in enumerate(filme["sessoes"], start=1):
-        print(f"{i} - {horario}")
+    contador = 1
+
+    for horario in filme["sessoes"]:
+        print(f"{contador} - {horario}")
+        contador += 1
 
     escolha = ler_inteiro(
         "Escolha a sessão: ", 1, len(filme["sessoes"])
