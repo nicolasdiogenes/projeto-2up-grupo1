@@ -42,19 +42,18 @@ def exibir_menu():
 #Responsável: Laura Rezende
 def listar_filmes(filmes):
     print("\n ===== FILMES EM CARTAZ =====")
-for filme in sorted(filmes, key=lambda f: f["titulo"]):
-    horas = filme["duracao"] // 60
-    minutos = filme["duracao"] % 60
-    if filme ["classificacao"] == 0:
-        classificacao = "Livre"
-    else:
-        classificacao = f"{filme['classificacao']} anos"
-    print(f"{filme['codigo']} - {filme['titulo']} | {filme['genero']} | {classificacao} | {horas}h{minutos:02d}min")
-
-    print(f"{filme['titulo']} - {filme['genero']} - {classificacao} - {horas}h{minutos:02d}min")
-    for sessao in filme ["sessoes"]:
-        livres = CAPACIDADE - len(filme["ocupados"][sessao])
-        print(f"  {sessao}: {livres} assentos livres")
+    for filme in sorted(filmes, key=lambda f: f["titulo"]):
+        horas = filme["duracao"] // 60
+        minutos = filme["duracao"] % 60
+        if filme ["classificacao"] == 0:
+            classificacao = "Livre"
+        else:
+            classificacao = f"{filme['classificacao']} anos"
+            print(f"{filme['codigo']} - {filme['titulo']} | {filme['genero']} | {classificacao} | {horas}h{minutos:02d}min")
+            
+        for sessao in filme ["sessoes"]:
+            livres = CAPACIDADE - len(filme["ocupados"][sessao])
+            print(f"  {sessao}: {livres} assentos livres")
 
 
 
