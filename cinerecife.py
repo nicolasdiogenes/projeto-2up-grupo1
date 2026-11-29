@@ -22,10 +22,41 @@ filmes = [
 
 vendas = []   # cada venda será um dictionary
 
+#gente, o promocional não estava definido, vim aqui e defini como false ok? ass: Laura
+while True:
+    promocional = input("Hoje é Terça-Feira(dia promocional)? (S/N): ")
+    if promocional == "S" or promocional == "s":
+        promocional = True
+        break
+    elif promocional == "N" or promocional == "n":
+        promocional = False
+        break
+    else:
+        print("Opção inválida, tente novamente.")
 
 #Responsável: Nicolas Diogenes
-def exibir_menu():
-    print("===== CINERECIFE =====\n 1 - Listar filmes em cartaz\n 2 - Cadastrar filme\n 3 - Remover filme \n 4 - Buscar filmes por gênero\n 5 - Vender ingresso\n 6 - Cancelar venda \n 7 - Relatório da bilheteria\n 0 - Sair")
+def exibir_menu(): 
+    print("===== CINERECIFE =====\n 1 - Listar filmes em cartaz\n 2 - Cadastrar filme\n 3 - Remover filme \n 4 - Buscar gênero\n 5 - Vender ingresso\n 6 - Cancelar venda \n 7 - Relatório da bilheteria\n 0 - Sair")
+
+
+#Responsável: Laura Rezende
+def listar_filmes(filmes):
+    print("\n ===== FILMES EM CARTAZ =====")
+for filme in sorted(filmes, key=lambda f: f["titulo"]):
+    horas = filme["duracao"] // 60
+    minutos = filme["duracao"] % 60
+    if filme ["classificacao"] == 0:
+        classificacao = "Livre"
+    else:
+        classificacao = f"{filme['classificacao']} anos"
+    print(f"{filme['codigo']} - {filme['titulo']} | {filme['genero']} | {classificacao} | {horas}h{minutos:02d}min")
+
+    print(f"{filme['titulo']} - {filme['genero']} - {classificacao} - {horas}h{minutos:02d}min")
+    for sessao in filme ["sessoes"]:
+        livres = CAPACIDADE - len(filme["ocupados"][sessao])
+        print(f"  {sessao}: {livres} assentos livres")
+
+
 
 #Responsável: Nicolas Diogenes
 def buscar_filme(filmes, codigo):
@@ -34,12 +65,11 @@ def buscar_filme(filmes, codigo):
             return filme
     return None
 
-exibir_menu()
-
 
 # Gente, quando forem usar a função de buscar, coloquem esse bloco aqui e apagar essa parte, quando usarem pra não ficar no menu 
 #(Responsável: Nicolas Diógenes)
 codcomp = int(input("Digite o código do filme: "))
+
 resultado = buscar_filme(filmes, codcomp)
 
 if resultado is None:
@@ -380,3 +410,30 @@ elif validar_idade(idade,filme["classificacao"]):
     print("Pode assistir.")
 else:
     print("Não pode assistir.")
+
+
+
+    #Loop do menu
+#Responsável: Laura Rezende
+while True:
+    exibir_menu()
+    opcao = input("Escolha uma opção: ").strip()
+    if opcao == "1":
+        listar_filmes(filmes)
+    elif opcao == "2":
+        cadastrar_filmes(filmes)
+    elif opcao == "3":
+        remover_filme(filmes)
+    elif opcao == "4":
+        buscar_filme(filmes)
+    elif opcao == "5":
+        vender_ingressos(filmes, vendas)
+    elif opcao == "6":
+        cancelar_venda(filmes, vendas)
+    elif opcao == "7":
+        gerar_relatorio(filmes, vendas)
+    elif opcao == "0":
+        print("Agradecemos pela preferência, até logo!")
+        break
+    else:
+        print("Opção inválida.")
