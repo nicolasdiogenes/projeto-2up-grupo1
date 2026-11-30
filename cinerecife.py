@@ -42,18 +42,30 @@ def exibir_menu():
 #Responsável: Laura Rezende
 def listar_filmes(filmes):
     print("\n ===== FILMES EM CARTAZ =====")
-    for filme in sorted(filmes, key=lambda f: f["titulo"]):
+    for filme in sorted(filmes, key=lambda f: f["titulo"].upper()):
         horas = filme["duracao"] // 60
         minutos = filme["duracao"] % 60
         if filme ["classificacao"] == 0:
             classificacao = "Livre"
         else:
             classificacao = f"{filme['classificacao']} anos"
-            print(f"{filme['codigo']} - {filme['titulo']} | {filme['genero']} | {classificacao} | {horas}h{minutos:02d}min")
+        print(f"{filme['codigo']} - {filme['titulo']} | {filme['genero']} | {classificacao} | {horas}h{minutos:02d}min")
             
         for sessao in filme ["sessoes"]:
             livres = CAPACIDADE - len(filme["ocupados"][sessao])
             print(f"  {sessao}: {livres} assentos livres")
+
+def filmes_por_genero(filmes, genero):
+    busca = genero.strip().upper()
+    return list(filter(lambda f: f["genero"].upper() == busca, filmes))
+
+
+def cancelar_venda(filmes, vendas):
+    print("\n ===== CANCELAR VENDA =====")
+    id_venda = ler_inteiro("ID da venda: ", 1, 999999999)
+
+    
+
 
 
 
@@ -305,8 +317,8 @@ def gerar_relatorio(filmes, vendas):
     )
 
     meias = sum(
-        1 for venda in vendas
-        if venda["tipo"] == "meia"
+       [1 for venda in vendas
+        if venda["tipo"] == "meia"]
     )
 
     print("\n--- Arrecadação ---")
@@ -383,6 +395,7 @@ def gerar_relatorio(filmes, vendas):
     )
 
     if valores_reajustados:
+        #enumerate ta no uso proibido, é bom rever isso aqui.
         for i, valor in enumerate(valores_reajustados, start=1):
             print(f"Venda {i}: R$ {valor:.2f}")
     else:
@@ -426,7 +439,7 @@ while True:
     elif opcao == "4":
         buscar_filme(filmes)
     elif opcao == "5":
-        vender_ingressos(filmes, vendas)
+        vender_ingressos(filmes, vendas, promocional)
     elif opcao == "6":
         cancelar_venda(filmes, vendas)
     elif opcao == "7":
