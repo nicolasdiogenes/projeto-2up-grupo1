@@ -48,3 +48,9 @@
 -erro ou dificuldade: não testei ainda para ver se tinha erro, mas tive um pouco de dificuldade para lembrar de algumas coisas que foram vistas em sala.
 -como resolvi: li novamente os materiais postados do teams para relembrar algumas coisas.
 -próximo passo: terminar o menu , criar/ ajustar as funções de filme por gênero, remover filme e cancelar venda.
+
+## 29/11 - 20h40 - Laura Rezende
+-o que eu fiz: comecei e concluí a função de filtrar filmes por gênero e iniciei a função de cancelar venda
+-erro ou dificuldade: -----
+-como resolvi: -----
+-próximo passo: continuar e finalizar a função de cancelar vendas, iniciar a função de remover filme e finalizar o loop do menu.
