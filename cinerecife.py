@@ -106,7 +106,7 @@ def ler_inteiro(mensagem, minimo, maximo):
             print("Entrada inválida! Digite um número inteiro.")
 
 #Reponsável: Ana Gabriela
-def cadastrar_filmes(filmes):
+def cadastrar_filme(filmes):
     print("\n===== CADASTRAR FILME =====")
 
     while True:
@@ -180,7 +180,7 @@ def calcular_preco(preco_base, tipo, promocional):
 
 #Responsável: Ana Gabriela
 
-def vender_ingressos(filmes, vendas, promocional):
+def vender_ingresso(filmes, vendas, promocional):
     print("\n===== VENDA DE INGRESSO =====")
 
     codigo = ler_inteiro("Código do filme: ", 1, 999999)
@@ -291,14 +291,19 @@ def vender_ingressos(filmes, vendas, promocional):
     }
 
     vendas.append(venda)
-
+    
     print("\n===== COMPROVANTE DE VENDA =====")
     print("ID:", venda["id"])
     print("Código do filme:", venda["codigo_filme"])
     print("Filme:", venda["titulo"])
     print("Sessão:", venda["sessao"])
     print("Assento:", venda["assento"])
-    print("Tipo:", venda["tipo"].capitalize())
+
+    if venda["tipo"] == "meia":
+        print("Tipo: Meia")
+    else:
+        print("Tipo: Inteira")
+
     print(f"Valor: R$ {venda['valor']:.2f}")
     print("================================")
 
@@ -395,9 +400,10 @@ def gerar_relatorio(filmes, vendas):
     )
 
     if valores_reajustados:
-        #enumerate ta no uso proibido, é bom rever isso aqui.
-        for i, valor in enumerate(valores_reajustados, start=1):
+        i = 1
+        for valor in valores_reajustados:
             print(f"Venda {i}: R$ {valor:.2f}")
+            i += 1
     else:
         print("Não existem vendas para simular o reajuste.")
 
