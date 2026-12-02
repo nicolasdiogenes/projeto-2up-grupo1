@@ -232,7 +232,7 @@ def vender_ingresso(filmes, vendas, promocional):
 
     idade = ler_inteiro("Idade do cliente: ", 0, 120)
 
-    if idade < filme["classificacao"]:
+    if not validar_idade(idade, filme["classificacao"]):
         print(
             f"Venda bloqueada: filme para maiores de "
             f"{filme['classificacao']} anos"

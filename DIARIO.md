@@ -59,3 +59,8 @@
 -o que eu fiz: concluí a função de cancelar_venda, corrigi indenção do listar_filmes, corrigi erros no filme_por_genero, iniciei e concluí a parte de remover_filmes e mudei a pergunta da opção 5 do menu de lugar(dia promocional), pois antes estava aparecendo antes do menu.
 -erro ou dificuldade: testei as funções e vi que a peergunta sobre promocional aparecia antes de tudo. Senti um pouco de difiucldade em entender algumas funções.
 -como resolvi: revisei o código e identiquei onde a pergunta deveria estar no menu, e revisei os materiais postados no teams para sanar as dúvidas que tinha sobre as funções.
+
+## 02/12 - 18:12 - Ana Gabriela
+-O que fiz: Corrigi a função vender_ingresso pois havia esquecido de chamar a função validar_idade.
+-erro ou dificuldade: Passou batido a função validar_idade dentro de vender_ingresso e eu não tinha visto.
+-como resolvi: fiz a troca como necessário.
