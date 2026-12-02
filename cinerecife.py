@@ -471,14 +471,16 @@ while True:
                 print(f"{filme['codigo']} - {filme['titulo']} | {filme['genero']}")
     elif opcao == "5":
         if promocional is None:
-            while True:        print("Opção inválida, tente novamente.")
-            resposta = input("Hoje é Terça-Feira? (S/N): ").upper()
-            if resposta == "S":
-                promocional = True
-            elif resposta == "N":
-                promocional = False
-            else:
-                print(f"Opção inválida, tente novamente!")
+            while True:
+                resposta = input("Hoje é Terça-Feira? (S/N): ").upper()
+                if resposta == "S":
+                    promocional = True
+                    break
+                elif resposta == "N":
+                    promocional = False
+                    break
+                else:
+                    print(f"Opção inválida, tente novamente!")
         vender_ingresso(filmes, vendas, promocional)
     elif opcao == "6":
         cancelar_venda(filmes, vendas)
