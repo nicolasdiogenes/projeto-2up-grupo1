@@ -71,7 +71,7 @@ Nicolas Diogenes - funções: exibir_menu(), buscar_filme(filmes, codigo) e vali
 ## Maior dificuldade e como resolvi
 - Ana: Minha maior dificuldade foi entender como organizar as informações e fazer as funções trabalharem juntas, principalmente no cadastro de filmes e na venda de ingressos. Consegui resolver pesquisando, estudando os comandos do Python e testando o código aos poucos, até entender como cada parte funcionava.
 
-Laura: 
+Laura: Minha maior dificuldade foi para encaixar trechos no lugar certo, e esqueci para que algumas funções eram usadas e como usá-las. Resolvi lendo os materiais e pesquisando.
 
 Nicolas: A minha maior dificuldade foi perceber que na funçao de validação de idade não precisa percorrer a lista, mas sim comparar a idade com a classificação do filme com o código do filme inserido, usando a função de buscar o filme (que é ela quem percorre a lista). Li o notion novamente, e no meio da leitura, eu percebi como que funcionava. 
 
