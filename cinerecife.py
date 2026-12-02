@@ -297,10 +297,15 @@ def vender_ingresso(filmes, vendas, promocional):
         promocional=promocional
     )
 
+    if vendas:
+        novo_id = max(venda["id"] for venda in vendas) + 1
+    else:
+        novo_id = 1
+
     ocupados.add(assento)
 
     venda = {
-        "id": len(vendas) + 1,
+        "id": novo_id,
         "codigo_filme": filme["codigo"],
         "titulo": filme["titulo"],
         "sessao": sessao,
@@ -308,7 +313,7 @@ def vender_ingresso(filmes, vendas, promocional):
         "tipo": tipo_ingresso,
         "valor": valor
     }
-
+    
     vendas.append(venda)
     
     print("\n===== COMPROVANTE DE VENDA =====")
