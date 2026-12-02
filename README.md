@@ -11,16 +11,19 @@ Projeto final da disciplina Laboratório de Programação 2026.2 — Profª Rafa
 |---|---|---|---|
 
 | Nicolas Diogenes Silva de Oliveira | 255313 | nicolasdiogenes | exibir_menu, buscar_filme, validar_idade, calcular_preco |
+|---|---|---|---|
 
 | Ana Gabriela Maria Mendes da Silva | 255259 | Anagmendes | ler_inteiro, cadastrar_filme, vender_ingresso, gerar_relatorio |
+|---|---|---|---|
 
 | Laura Luiza Rezende Bezerra | 255173 | lauurezende | listar_filmes, filmes_por_genero, cancelar_venda, menu principal e saída |
+|---|---|---|---|
 
 - Líder: Nicolas Diogenes
 - Variante (pela matrícula do(a) líder): 2-3 — R$ 32,00, terça-feira, 25%, 50 assentos, Documentário
 
 ## Sobre o sistema
-(Explique com suas palavras o que o sistema faz, em 3 a 5 linhas.)
+O código é um sistema de bilheteria de cinema no terminal, com um menu em loop para listar, cadastrar, remover e buscar filmes por gênero. Ele vende ingressos com validação de idade, assentos preferenciais, meia-entrada e desconto promocional. Também cancela vendas, liberando o assento e devolvendo o valor. O relatório mostra o total arrecadado, os ingressos por filme, o filme mais vendido, a ocupação das sessões e uma simulação de reajuste de 10%.
 
 ## Como executar
 1. Tenha o Python 3 instalado (ou use o Codespaces / Colab).
@@ -28,13 +31,13 @@ Projeto final da disciplina Laboratório de Programação 2026.2 — Profª Rafa
 3. No terminal, rode: `python cinerecife.py`
 
 ## Funcionalidades
-- [ ] Listar filmes
-- [ ] Cadastrar filme
-- [ ] Remover filme
-- [ ] Buscar por gênero
-- [ ] Vender ingresso
-- [ ] Cancelar venda
-- [ ] Relatório
+- [ x ] Listar filmes
+- [ x ] Cadastrar filme
+- [ x ] Remover filme
+- [ x ] Buscar por gênero
+- [ x ] Vender ingresso
+- [ x ] Cancelar venda
+- [ x ] Relatório
 (Marque com [x] o que funciona. Se algo ficou incompleto, explique aqui.)
 
 ## Estruturas de dados utilizadas
@@ -66,7 +69,41 @@ Nicolas Diogenes - funções: exibir_menu(), buscar_filme(filmes, codigo) e vali
 
 
 ## Exemplo de uso
-(Cole aqui um trecho da saída do terminal de uma venda completa.)
+===== CINERECIFE =====
+ 1 - Listar filmes em cartaz
+ 2 - Cadastrar filme
+ 3 - Remover filme 
+ 4 - Buscar gênero
+ 5 - Vender ingresso
+ 6 - Cancelar venda 
+ 7 - Relatório da bilheteria
+ 0 - Sair
+Escolha uma opção: 5
+
+===== VENDA DE INGRESSO =====
+Código do filme: 105
+
+Sessões disponíveis:
+1 - 13:00
+2 - 15:30
+Escolha a sessão: 2
+Idade do cliente: 14
+Cliente preferencial? (S/N): n
+
+Assentos livres:
+[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+Número do assento: 40
+Tipo de ingresso (I - Inteira / M - Meia): m
+
+===== COMPROVANTE DE VENDA =====
+ID: 3
+Código do filme: 105
+Filme: O dilema dos apps
+Sessão: 15:30
+Assento: 40
+Tipo: Meia
+Valor: R$ 12.00
+================================
 
 ## Maior dificuldade e como resolvi
 - Ana: Minha maior dificuldade foi entender como organizar as informações e fazer as funções trabalharem juntas, principalmente no cadastro de filmes e na venda de ingressos. Consegui resolver pesquisando, estudando os comandos do Python e testando o código aos poucos, até entender como cada parte funcionava.

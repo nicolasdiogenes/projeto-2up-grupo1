@@ -64,3 +64,14 @@
 -O que fiz: Corrigi a função vender_ingresso pois havia esquecido de chamar a função validar_idade.
 -erro ou dificuldade: Passou batido a função validar_idade dentro de vender_ingresso e eu não tinha visto.
 -como resolvi: fiz a troca como necessário.
+
+## 02/12 - 13h - Nicolas Diogenes 
+-O que fiz: identifiquei os erros para que o pessoal corrigisse.
+-erro ou dificuldade: --
+-como resolvi: lendo os commits no github.
+
+## 02/12 - 19h17h - Nicolas Diogenes 
+-O que fiz: excluí o bloco de teste do validar idade, fiz os testei finais e adicionei as últimas informações no ReadMe.
+-erro ou dificuldade: --
+-como resolvi: --
+
