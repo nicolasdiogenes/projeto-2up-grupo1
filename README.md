@@ -9,15 +9,9 @@ Projeto final da disciplina Laboratório de Programação 2026.2 — Profª Rafa
 
 | Integrante | Matrícula | Usuário GitHub | Funções sob sua responsabilidade |
 |---|---|---|---|
-
-| Nicolas Diogenes Silva de Oliveira | 255313 | nicolasdiogenes | exibir_menu, buscar_filme, validar_idade, calcular_preco |
-|---|---|---|---|
-
-| Ana Gabriela Maria Mendes da Silva | 255259 | Anagmendes | ler_inteiro, cadastrar_filme, vender_ingresso, gerar_relatorio |
-|---|---|---|---|
-
+| Nicolas Diogenes Silva de Oliveira | 255313 | nicolasdiogenes | exibir_menu, buscar_filme, validar_idade,|
+| Ana Gabriela Maria Mendes da Silva | 255259 | Anagmendes | ler_inteiro, cadastrar_filme, vender_ingresso, calcular_preco, gerar_relatorio |
 | Laura Luiza Rezende Bezerra | 255173 | lauurezende | listar_filmes, filmes_por_genero, cancelar_venda, menu principal e saída |
-|---|---|---|---|
 
 - Líder: Nicolas Diogenes
 - Variante (pela matrícula do(a) líder): 2-3 — R$ 32,00, terça-feira, 25%, 50 assentos, Documentário
