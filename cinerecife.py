@@ -22,17 +22,7 @@ filmes = [
 
 vendas = []   # cada venda será um dictionary
 
-#gente, o promocional não estava definido, vim aqui e defini como false ok? ass: Laura
-while True:
-    promocional = input("Hoje é Terça-Feira(dia promocional)? (S/N): ")
-    if promocional == "S" or promocional == "s":
-        promocional = True
-        break
-    elif promocional == "N" or promocional == "n":
-        promocional = False
-        break
-    else:
-        print("Opção inválida, tente novamente.")
+promocional = None 
 
 #Responsável: Nicolas Diogenes
 def exibir_menu(): 
@@ -49,20 +39,60 @@ def listar_filmes(filmes):
             classificacao = "Livre"
         else:
             classificacao = f"{filme['classificacao']} anos"
+
         print(f"{filme['codigo']} - {filme['titulo']} | {filme['genero']} | {classificacao} | {horas}h{minutos:02d}min")
             
         for sessao in filme ["sessoes"]:
             livres = CAPACIDADE - len(filme["ocupados"][sessao])
             print(f"  {sessao}: {livres} assentos livres")
 
-def filmes_por_genero(filmes, genero):
-    busca = genero.strip().upper()
+#Responsável: Laura Rezende
+def filmes_por_genero(filmes, generos):
+    busca = generos.strip().upper()
     return list(filter(lambda f: f["genero"].upper() == busca, filmes))
 
-
+#Responsável: Laura Rezende
 def cancelar_venda(filmes, vendas):
     print("\n ===== CANCELAR VENDA =====")
     id_venda = ler_inteiro("ID da venda: ", 1, 999999999)
+
+    venda = None
+    for i in range(len(vendas)):
+        if vendas[i]["id"] == id_venda:
+            venda = vendas[i]
+            break
+
+    if venda is None:
+        print("Venda não localizada.")
+        return
+
+    filme = buscar_filme(filmes, venda["codigo_filme"])
+    if filme is not None:
+        filme["ocupados"][venda["sessao"]].discard(venda["assento"])
+
+    vendas.remove(venda)
+    print(f"Venda {id_venda} cancelada. Assento {venda['assento']} liberado.")
+    print(f"Valor a devolver: R$ {venda['valor']:.2f}")
+
+#Responsável: Laura Rezende
+
+def remover_filme(filmes):
+    print("\n===== REMOVER FILME =====")
+    codigo = ler_inteiro("Código do filme: ", 1, 999999)
+    filme = buscar_filme(filmes, codigo)
+
+    if filme is None:
+        print("Filme não encontrado.")
+        return
+
+    for sessao in filme["sessoes"]:
+        if len(filme["ocupados"][sessao]) > 0:
+            print("Não é possível remover: já existem ingressos vendidos.")
+            return
+
+    filmes.remove(filme)
+    print("Filme removido com sucesso.")
+
 
     
 
@@ -77,18 +107,7 @@ def buscar_filme(filmes, codigo):
     return None
 
 
-# Gente, quando forem usar a função de buscar, coloquem esse bloco aqui e apagar essa parte, quando usarem pra não ficar no menu 
-#(Responsável: Nicolas Diógenes)
-codcomp = int(input("Digite o código do filme: "))
 
-resultado = buscar_filme(filmes, codcomp)
-
-if resultado is None:
-    print("Filme não encontrado.")
-else:
-    print(resultado["titulo"])
-
-#até aqui
 
 #Responsável: Ana Gabriela 
 def ler_inteiro(mensagem, minimo, maximo):
@@ -313,12 +332,12 @@ def gerar_relatorio(filmes, vendas):
     print("\n===== RELATÓRIO DA BILHETERIA =====")
 
     total_arrecadado = sum(
-        venda["valor"] for venda in vendas
+        [venda["valor"] for venda in vendas]
     )
 
     inteiras = sum(
-        1 for venda in vendas
-        if venda["tipo"] == "inteira"
+        [1 for venda in vendas
+        if venda["tipo"] == "inteira"]
     )
 
     meias = sum(
@@ -439,13 +458,28 @@ while True:
     if opcao == "1":
         listar_filmes(filmes)
     elif opcao == "2":
-        cadastrar_filmes(filmes)
+        cadastrar_filme(filmes)
     elif opcao == "3":
         remover_filme(filmes)
     elif opcao == "4":
-        buscar_filme(filmes)
+        genero = input("Gênero: ")
+        encontrados = filmes_por_genero(filmes, genero)
+        if len(encontrados) == 0:
+            print("Nenhum filme encontrado.")
+        else:
+            for filme in encontrados:
+                print(f"{filme['codigo']} - {filme['titulo']} | {filme['genero']}")
     elif opcao == "5":
-        vender_ingressos(filmes, vendas, promocional)
+        if promocional is None:
+            while True:        print("Opção inválida, tente novamente.")
+            resposta = input("Hoje é Terça-Feira? (S/N): ").upper()
+            if resposta == "S":
+                promocional = True
+            elif resposta == "N":
+                promocional = False
+            else:
+                print(f"Opção inválida, tente novamente!")
+        vender_ingresso(filmes, vendas, promocional)
     elif opcao == "6":
         cancelar_venda(filmes, vendas)
     elif opcao == "7":
