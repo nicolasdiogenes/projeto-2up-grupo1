@@ -48,7 +48,10 @@ A função vender_ingressos permite realizar a venda de ingressos dos filmes dis
 A função calcular_preco serve para calcular o valor final do ingresso. Ela considera o preço inteiro, aplica o desconto de 50% quando o ingresso é meia-entrada e, se for um dia promocional, aplica mais 25% de desconto sobre o valor já calculado.
 Já a função gerar_relatorio utiliza os registros das vendas para apresentar informações do cinema, como a quantidade de ingressos vendidos, o total arrecadado, o filme mais vendido e a taxa de ocupação das sessões.
 
-Laura Rezende:
+Laura Rezende: A função "listar_filmes" mostra todos os filmes em cartaz(em ordem alfabética, com código, gênero, classificação, duração e assentos livres em cada sessão).
+A função "filmes_por_genero" mostra a lista de filmes de um determinado gênero, e não diferencia letras maiúsculas de minúsculas".
+A função "cancelar_venda"  cancela uma venda pelo id, liberando o assento e mostrando o valor que deverá ser devolvido.
+A função "remover_filme" remove um filme pelo código.
 
 Nicolas Diogenes: A função de mostrar o menu, só imprime o menu com as opções.
 A função de buscar o filme, o for percorre a lista e compara o código inserido com os códigos da lista, até encontrar o filme correspondente e retorna com as informações do filme. Os if verificam se o filme realmente existe ou é só um "None".
@@ -57,7 +60,7 @@ Por fim, a função de validade idade, compara a idade inserida com a classifica
 ### Nome do integrante — funções: exemplo_1(), exemplo_2()
 Ana Gabriela - funções: ler_inteiro(mensagem, minimo, maximo), cadastrar_filme(filmes), vender_ingresso(filmes, vendas, promocional) e gerar_relatorio(filmes, vendas) e calcular_preco(preco_base, tipo="inteira", promocional=False).
 
-Laura Rezende - funções:
+Laura Rezende - funções: listar_filmes(filmes), filmes_por_genero(filmes, generos), cancelar_venda(filmes, vendas), remover_filme(filmes).
 
 Nicolas Diogenes - funções: exibir_menu(), buscar_filme(filmes, codigo) e validar_idade(idade, classificacao)
 
